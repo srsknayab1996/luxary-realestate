@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AURELIAN ESTATES | Luxury Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="/src/style.css">
+    <!-- Barba.js CDN -->
+    <script src="https://unpkg.com/@barba/core"></script>
+</head>
+<body data-barba="wrapper" class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-secondary/30 selection:text-secondary">
+    
+    <!-- Cinematic Transition Curtain -->
+    <div class="transition-curtain fixed inset-0 z-[10001] bg-surface pointer-events-none translate-y-full flex items-center justify-center">
+        <span class="material-symbols-outlined text-secondary text-6xl animate-pulse">castle</span>
+    </div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-logo">AURELIAN</div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Mouse Follower -->
+    <div class="cursor-follower hidden lg:block"></div>
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="blob-1 absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary/5 blur-[120px] rounded-full"></div>
+        <div class="blob-2 absolute bottom-[10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[100px] rounded-full"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="bg-transparent fixed w-full top-0 z-50 transition-all duration-500">
+        <div class="flex justify-between items-center w-full px-margin-desktop py-6 max-w-container-max mx-auto">
+            <div class="flex items-center gap-4 cursor-pointer" onclick="window.location.href='/'">
+                <span class="material-symbols-outlined text-secondary text-3xl">castle</span>
+                <span class="font-headline-md text-headline-md tracking-widest text-secondary">AURELIAN</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-stack-md">
+                <a class="nav-link text-secondary border-b-2 border-secondary pb-1 font-bold font-label-sm text-label-sm" href="#">Portfolio</a>
+                <a class="nav-link text-on-surface/70 font-body-md hover:text-secondary transition-colors font-label-sm text-label-sm" href="#">Private Office</a>
+                <a class="nav-link text-on-surface/70 font-body-md hover:text-secondary transition-colors font-label-sm text-label-sm" href="#">Advisory</a>
+                <a class="nav-link text-on-surface/70 font-body-md hover:text-secondary transition-colors font-label-sm text-label-sm" href="#">Concierge</a>
+            </nav>
+            <button class="bg-secondary text-on-secondary px-6 py-2 font-label-sm text-label-sm font-bold tracking-widest hover:bg-secondary-fixed transition-all duration-300">
+                CONSULTATION
+            </button>
+        </div>
+    </header>
+
+    <main id="smooth-wrapper" data-barba="container" data-barba-namespace="home">
+        <div id="smooth-content">
+            <!-- Hero Section -->
+            <section class="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0 scale-110 hero-bg-container">
+                    <img id="hero-image" class="w-full h-full object-cover" alt="Luxury Villa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPayTeautcRrBes_veAqUUYfGAHfgZAOhLsAZE_fvvQbjH0ryKjcQPnPUvyzPqxipwxX7l371qUlfBJQlN8biris_KNoTKf3JqyGxU596n5vVdSi8lsEMcLzqX_cpJSOM-9pI8akge6cRDoepfL4wISrzpv--5g7FOCRRWuzuMjklKoodlG32lhndo6zp690EFwO0PUIQ-jCY4V8onxcn837Sig6bMG2_Bx2Za6t1gmJ93BzbtbwPqyh933KExUl31fIZG0Ujvik0k"/>
+                    <div class="absolute inset-0 bg-gradient-to-b from-background/60 via-background/20 to-background"></div>
+                </div>
+                <div class="relative z-10 w-full px-margin-desktop max-w-container-max mx-auto text-center">
+                    <h1 class="font-display-xl text-display-xl text-white mb-stack-md max-w-4xl mx-auto reveal-type">
+                        Find Your <span class="text-secondary italic">Dream</span> Property
+                    </h1>
+                    
+                    <!-- Floating Search Bar -->
+                    <div id="hero-search" class="glass-card max-w-5xl mx-auto p-4 rounded-xl flex flex-col md:flex-row gap-4 items-center">
+                        <div class="flex-1 w-full flex items-center gap-3 px-4 border-r border-white/10">
+                            <span class="material-symbols-outlined text-secondary">location_on</span>
+                            <input class="bg-transparent border-none focus:ring-0 text-white w-full placeholder:text-on-surface-variant/50" placeholder="Location or City" type="text"/>
+                        </div>
+                        <div class="flex-1 w-full flex items-center gap-3 px-4 border-r border-white/10">
+                            <span class="material-symbols-outlined text-secondary">home</span>
+                            <select class="bg-transparent border-none focus:ring-0 text-white w-full appearance-none">
+                                <option class="bg-surface-container">Property Type</option>
+                                <option class="bg-surface-container">Penthouse</option>
+                                <option class="bg-surface-container">Estate</option>
+                            </select>
+                        </div>
+                        <div class="flex-1 w-full flex items-center gap-3 px-4">
+                            <span class="material-symbols-outlined text-secondary">payments</span>
+                            <input class="bg-transparent border-none focus:ring-0 text-white w-full placeholder:text-on-surface-variant/50" placeholder="Price Range" type="text"/>
+                        </div>
+                        <button class="bg-secondary text-on-secondary px-10 py-4 font-bold tracking-widest hover:scale-105 transition-all duration-300 rounded-lg whitespace-nowrap">
+                            SEARCH ESTATES
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marquee Partners -->
+            <section class="py-12 bg-surface-container-lowest overflow-hidden border-y border-white/5">
+                <div class="marquee-content">
+                    <div class="flex gap-16 items-center shrink-0">
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">London</span>
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">New York</span>
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">Dubai</span>
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">Madrid</span>
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">Singapore</span>
+                    </div>
+                    <div class="flex gap-16 items-center shrink-0" aria-hidden="true">
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">London</span>
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">New York</span>
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">Dubai</span>
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">Madrid</span>
+                        <span class="text-on-surface-variant/40 font-display-xl text-4xl opacity-50 uppercase tracking-[0.2em]">Singapore</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Properties -->
+            <section id="featured-section" class="py-stack-lg px-margin-desktop max-w-container-max mx-auto section-reveal">
+                <div class="flex justify-between items-end mb-stack-md">
+                    <div class="reveal-up">
+                        <span class="font-label-sm text-label-sm text-secondary tracking-[0.3em] uppercase block mb-2">Exclusive Portfolio</span>
+                        <h2 class="font-headline-lg text-headline-lg text-white">Featured Properties</h2>
+                    </div>
+                    <a class="text-secondary font-label-sm text-label-sm flex items-center gap-2 hover:opacity-80 transition-opacity reveal-up" href="#">
+                        VIEW ALL COLLECTION <span class="material-symbols-outlined">arrow_right_alt</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter property-grid">
+                    <!-- Property Card 1 -->
+                    <div class="property-card group relative overflow-hidden bg-surface-container rounded-xl transition-all duration-500 hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/property.html'">
+                        <div class="relative h-[450px] overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 property-img" alt="The Meridian Penthouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsCISzz0BXiUei942VvIHMXYZleV2S_IyctI0hiq1BSLRz_1PUZySO5jfmgr78kZDFHqCn6EBLj5f3eZ_05veFL95MU3unKHk9-ez0xNLUQHkaHM0X0EtGNbRzI4OK9nn_QOfst5gH822Wpln7alpSXdAaNHv15SxYlSj8WhJx6l835PueCg9jHyKGcMryOGPWWpgFYs-qZeV7FclXMIUZ3LVdFwT1_7mOt4TqqJDbyiPseK7oMnGWDJ7A_o0AJSLWdVRmxmvZwwMA"/>
+                            <div class="absolute top-4 left-4 bg-background/60 backdrop-blur-md border border-white/20 px-3 py-1 rounded text-white font-label-sm text-label-sm">FOR SALE</div>
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent">
+                                <span class="text-secondary font-headline-md text-headline-md">$12,500,000</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline-md text-xl text-white mb-2">The Meridian Penthouse</h3>
+                            <div class="flex items-center gap-4 text-on-surface-variant font-label-sm text-label-sm">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bed</span> 5 Beds</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bathtub</span> 6 Baths</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">square_foot</span> 8,200 sqft</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Property Card 2 -->
+                    <div class="property-card group relative overflow-hidden bg-surface-container rounded-xl transition-all duration-500 hover:-translate-y-2 cursor-pointer">
+                        <div class="relative h-[450px] overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 property-img" alt="Azure Coast Estate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTDzkNMMCQFaLGeLDgDFiwbieoPe3eFT36_bSfvbNybQ9zbv4LAhhs2Wih02TnU5gSf40sSE84ZhkVW3y7KAKFEoxvwVdx8RqMSYdBhuG4658KVE23MIhEQDao9Q9vsKatyLa6AygMTzhnrkkp2oHy0Vg1pX8i5sBmGG_RQ6tpVQBsNCDKhFLLzMWxtlW6_FhhhdTjFynLewZzeAxmDLkZobAI8dYaiFVTC78T5mmvjwwa061y3JfwfIGngelL-Xeo9ZICE1wvuUaq"/>
+                            <div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded font-label-sm text-label-sm">PENTHOUSE</div>
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent">
+                                <span class="text-secondary font-headline-md text-headline-md">$8,900,000</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline-md text-xl text-white mb-2">Azure Coast Estate</h3>
+                            <div class="flex items-center gap-4 text-on-surface-variant font-label-sm text-label-sm">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bed</span> 4 Beds</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bathtub</span> 4 Baths</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">square_foot</span> 5,400 sqft</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Property Card 3 -->
+                    <div class="property-card group relative overflow-hidden bg-surface-container rounded-xl transition-all duration-500 hover:-translate-y-2 cursor-pointer">
+                        <div class="relative h-[450px] overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 property-img" alt="The Obsidian Residence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYZSqSnurEor3IstHmIM_EOG20iva6t96R7ZAXbwiSx_lVauVrxWby8bUMv62P-JEwNk82csdpyDX18T0NTqE10VPU8VbIPcueGBiVVkSb4yKq48Xs8Uy9g7qllLI7dIg9gPiZsxywargz9Hirk3DTobNEL7gHPnJsvBxd5wzXh2E4pOy1kIrw-kMUAYdciMRslk3avxrXBMBPt4k_sa_gNq-UWmDIUYuTis-NgHYSQJncWIXMWUmUZvDua1Nre7GIQU-GAcs7isdi"/>
+                            <div class="absolute top-4 left-4 bg-background/60 backdrop-blur-md border border-white/20 px-3 py-1 rounded text-white font-label-sm text-label-sm">FOR SALE</div>
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent">
+                                <span class="text-secondary font-headline-md text-headline-md">$15,250,000</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline-md text-xl text-white mb-2">The Obsidian Residence</h3>
+                            <div class="flex items-center gap-4 text-on-surface-variant font-label-sm text-label-sm">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bed</span> 6 Beds</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bathtub</span> 8 Baths</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">square_foot</span> 12,000 sqft</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="py-stack-lg bg-surface-container-low section-reveal">
+                <div class="px-margin-desktop max-w-container-max mx-auto">
+                    <div class="text-center mb-stack-lg reveal-up">
+                        <span class="font-label-sm text-label-sm text-secondary tracking-[0.3em] uppercase block mb-2">Our Standards</span>
+                        <h2 class="font-headline-lg text-headline-lg text-white">The Aurelian Difference</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+                        <div class="text-center p-6 group hover:bg-white/5 transition-all duration-300 rounded-xl reveal-up">
+                            <div class="w-16 h-16 bg-secondary/10 flex items-center justify-center rounded-full mx-auto mb-6 border border-secondary/20 floating-icon">
+                                <span class="material-symbols-outlined text-secondary text-3xl">verified</span>
+                            </div>
+                            <h4 class="font-headline-md text-lg text-white mb-3">Vetted Estates</h4>
+                            <p class="text-on-surface-variant text-sm">Every property in our portfolio undergoes a 200-point inspection.</p>
+                        </div>
+                        <div class="text-center p-6 group hover:bg-white/5 transition-all duration-300 rounded-xl reveal-up">
+                            <div class="w-16 h-16 bg-secondary/10 flex items-center justify-center rounded-full mx-auto mb-6 border border-secondary/20 floating-icon">
+                                <span class="material-symbols-outlined text-secondary text-3xl">language</span>
+                            </div>
+                            <h4 class="font-headline-md text-lg text-white mb-3">Global Reach</h4>
+                            <p class="text-on-surface-variant text-sm">Access off-market listings in 45 countries through our network.</p>
+                        </div>
+                        <div class="text-center p-6 group hover:bg-white/5 transition-all duration-300 rounded-xl reveal-up">
+                            <div class="w-16 h-16 bg-secondary/10 flex items-center justify-center rounded-full mx-auto mb-6 border border-secondary/20 floating-icon">
+                                <span class="material-symbols-outlined text-secondary text-3xl">handshake</span>
+                            </div>
+                            <h4 class="font-headline-md text-lg text-white mb-3">Expert Advisory</h4>
+                            <p class="text-on-surface-variant text-sm">Dedicated investment consultants with a minimum of 15 years experience.</p>
+                        </div>
+                        <div class="text-center p-6 group hover:bg-white/5 transition-all duration-300 rounded-xl reveal-up">
+                            <div class="w-16 h-16 bg-secondary/10 flex items-center justify-center rounded-full mx-auto mb-6 border border-secondary/20 floating-icon">
+                                <span class="material-symbols-outlined text-secondary text-3xl">lock</span>
+                            </div>
+                            <h4 class="font-headline-md text-lg text-white mb-3">Strict Privacy</h4>
+                            <p class="text-on-surface-variant text-sm">Discretion is our foundation. We manage transactions with total anonymity.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section (Split Screen) -->
+            <section id="about-section" class="relative overflow-hidden bg-surface section-reveal">
+                <div class="flex flex-col md:flex-row min-h-[600px]">
+                    <div class="md:w-1/2 relative h-[400px] md:h-auto overflow-hidden">
+                        <img class="absolute inset-0 w-full h-full object-cover about-img" alt="Corporate Board Room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLoevY5IBctmsIduzZR3mCmkiAOQANPN901M0MB4j7NWFgi59TiRKWpFZIxLJa0jS5QRrCNxcGK6_SfpmrY0SxoFlLvUdXRgtwZv99TQWx8n3_bh-YlsPIHmYaxpJ3iZyft4BPK82RstKqnD6E9LIJERq_ZM28FcsLFTfp-4SdNsNpx0GP0nzO0RT97FECPNGwg5cisMADHqmJHdUNVs24FJZyrj5UbeDSEYZlxua00-mesqasl8gMGXvj2fqmHUXihPjtJ1XjPG13"/>
+                    </div>
+                    <div class="md:w-1/2 bg-surface flex items-center p-margin-desktop about-content">
+                        <div class="max-w-xl">
+                            <span class="font-label-sm text-label-sm text-secondary tracking-[0.3em] uppercase block mb-4">Our Vision</span>
+                            <h2 class="font-headline-lg text-headline-lg text-white mb-6">Defining Architectural Excellence Since 1992</h2>
+                            <p class="text-body-lg text-on-surface-variant mb-stack-md">
+                                Aurelian Estates was founded on the principle that a home is more than an asset—it is a legacy. We curate only the most exceptional properties.
+                            </p>
+                            <div class="grid grid-cols-2 gap-stack-md">
+                                <div class="stat-item">
+                                    <span class="block text-4xl font-headline-md text-secondary mb-1" data-count="2.4">0</span>
+                                    <span class="font-label-sm text-on-surface-variant tracking-widest uppercase">Transaction Volume (B)</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="block text-4xl font-headline-md text-secondary mb-1" data-count="120">0</span>
+                                    <span class="font-label-sm text-on-surface-variant tracking-widest uppercase">Global Awards</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Swiper -->
+            <section class="py-stack-lg bg-surface section-reveal">
+                <div class="px-margin-desktop max-w-container-max mx-auto">
+                    <div class="text-center mb-stack-lg reveal-up">
+                        <span class="font-label-sm text-label-sm text-secondary tracking-[0.3em] uppercase block mb-2">Testimonials</span>
+                        <h2 class="font-headline-lg text-headline-lg text-white">Client Voices</h2>
+                    </div>
+                    <div class="swiper testimonial-swiper">
+                        <div class="swiper-wrapper">
+                            <!-- Slides -->
+                            <div class="swiper-slide h-auto">
+                                <div class="glass-card p-8 rounded-xl shadow-xl flex flex-col justify-between h-full">
+                                    <div class="flex gap-1 mb-6">
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                    </div>
+                                    <p class="text-on-surface-variant font-body-md italic mb-8">"Unmatched discretion and attention to detail."</p>
+                                    <div class="flex items-center gap-4">
+                                        <img alt="Marcus Vane" class="w-12 h-12 rounded-full object-cover border border-secondary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDmY6UOQzN4SALss67uEF_jn2vj1Dv9Q-TXnswajVBgNLCHGebJEn89jJbIiqkUjyFFyglY2j-q4yqA1njAMKA8hPXi3GiP9TLkXc7cABx-bc89rzMsh25e0bblbL4pdt2aC3O87BIQBp0NbS84XaVZ1lXAJPOEvtCCh8dYkZVdNJ0tMma8gKdcb_rzMsh25e0bblbL4pdt2aC3O87BIQBp0NbS84XaVZ1lXAJPOEvtCCh8dYkZVdNJ0tMma8gKdcb_nR2XOX94Gy96sqdo57ftcLdA78cK5j2QgQraGoo7d5O0KXvGuwXQGKuUeewHwE8bTR05H9PB8KpyYxhjrGY_5"/>
+                                        <div><h4 class="text-white font-bold text-sm">Marcus Vane</h4><p class="text-on-surface-variant text-xs">Venture Capitalist</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide h-auto">
+                                <div class="glass-card p-8 rounded-xl shadow-xl flex flex-col justify-between h-full">
+                                    <div class="flex gap-1 mb-6">
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                    </div>
+                                    <p class="text-on-surface-variant font-body-md italic mb-8">"Exceptional off-market opportunities."</p>
+                                    <div class="flex items-center gap-4">
+                                        <img alt="Elena Russo" class="w-12 h-12 rounded-full object-cover border border-secondary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_XPc3ErM0DQAAIvA83mRBqKCzvYIs1hGY6uNHiWcPRVqZjv5Lb2hTdy4fn9e9OJNIjmNSFIaOJct7zy23poMVyLJ-3ekDMhLZ7aXiQKqe6aVDWIeToO0MP2Yf5fl_nsvBNhEarVVD1RIaKgNY2ipDFGPQGXG7cEFsB5MktSFIAhojKtu8lZIYzKrcUpQFPnTefXSZ4OcEvlpA4UC7jJHRg-iVV-QYdx38H0auRxIJxmTJFLnjfNV0bmPCBLemP8zm5yic1KcAbwa"/>
+                                        <div><h4 class="text-white font-bold text-sm">Dr. Elena Russo</h4><p class="text-on-surface-variant text-xs">Private Collector</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="swiper-slide h-auto">
+                                <div class="glass-card p-8 rounded-xl shadow-xl flex flex-col justify-between h-full">
+                                    <div class="flex gap-1 mb-6">
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                        <span class="material-symbols-outlined text-secondary text-sm fill-current">star</span>
+                                    </div>
+                                    <p class="text-on-surface-variant font-body-md italic mb-8">"Seamless international acquisitions."</p>
+                                    <div class="flex items-center gap-4">
+                                        <img alt="James Harrison" class="w-12 h-12 rounded-full object-cover border border-secondary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHg1HqmfMbTSpvZRg53o2kC9GR3BdCQlOGXrQqEzjX9u4s3Dis5zO83I0hGdMofyLEkL2W4DwEEHet_qtrsbBQ8A0Pn5xlW2hSU8cQ1kaYgXWFLGUZgjyU8Re3GqqbXK5wI56XZ9sPmoLITE0pt9btQe7DQKVf89BgHS3haGAEZXuIRKSFmzyogUXxJPJesMlDpSokckCurzyNPSzVlR27xDZ-kq03vgwKGXFpCl7pdVYe_CUDjpRLnUDmQBhfZhVnZyS4oQKc5aIs"/>
+                                        <div><h4 class="text-white font-bold text-sm">Sir James Harrison</h4><p class="text-on-surface-variant text-xs">Philanthropist</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agents Grid -->
+            <section class="py-stack-lg px-margin-desktop max-w-container-max mx-auto section-reveal">
+                <div class="text-center mb-stack-lg reveal-up">
+                    <span class="font-label-sm text-label-sm text-secondary tracking-[0.3em] uppercase block mb-2">The Collective</span>
+                    <h2 class="font-headline-lg text-headline-lg text-white">Elite Advisory Team</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+                    <!-- Agent Card -->
+                    <div class="agent-card text-center group reveal-up">
+                        <div class="relative overflow-hidden mb-6 aspect-[4/5] rounded-xl border border-white/5 shadow-2xl">
+                            <img class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" alt="Alexander Thorne" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDmY6UOQzN4SALss67uEF_jn2vj1Dv9Q-TXnswajVBgNLCHGebJEn89jJbIiqkUjyFFyglY2j-q4yqA1njAMKA8hPXi3GiP9TLkXc7cABx-bc89rzMsh25e0bblbL4pdt2aC3O87BIQBp0NbS84XaVZ1lXAJPOEvtCCh8dYkZVdNJ0tMma8gKdcb_nR2XOX94Gy96sqdo57ftcLdA78cK5j2QgQraGoo7d5O0KXvGuwXQGKuUeewHwE8bTR05H9PB8KpyYxhjrGY_5"/>
+                        </div>
+                        <h3 class="font-headline-md text-xl text-white">Alexander Thorne</h3>
+                        <p class="text-on-surface-variant text-sm mb-4">Senior Partner, London</p>
+                    </div>
+                    <div class="agent-card text-center group reveal-up">
+                        <div class="relative overflow-hidden mb-6 aspect-[4/5] rounded-xl border border-white/5 shadow-2xl">
+                            <img class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" alt="Elena Rodriguez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHg1HqmfMbTSpvZRg53o2kC9GR3BdCQlOGXrQqEzjX9u4s3Dis5zO83I0hGdMofyLEkL2W4DwEEHet_qtrsbBQ8A0Pn5xlW2hSU8cQ1kaYgXWFLGUZgjyU8Re3GqqbXK5wI56XZ9sPmoLITE0pt9btQe7DQKVf89BgHS3haGAEZXuIRKSFmzyogUXxJPJesMlDpSokckCurzyNPSzVlR27xDZ-kq03vgwKGXFpCl7pdVYe_CUDjpRLnUDmQBhfZhVnZyS4oQKc5aIs"/>
+                        </div>
+                        <h3 class="font-headline-md text-xl text-white">Elena Rodriguez</h3>
+                        <p class="text-on-surface-variant text-sm mb-4">Director, Madrid</p>
+                    </div>
+                    <div class="agent-card text-center group reveal-up">
+                        <div class="relative overflow-hidden mb-6 aspect-[4/5] rounded-xl border border-white/5 shadow-2xl">
+                            <img class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" alt="Julian Mercer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAdbXpxlBoKnRb33CtgCn2flTkBzArn4NCF4vDx7QDEK7-y-y_2c3sdzPUTV1TY6M24ijNX_uu7ABAunmRrOe96mxUYBdAEgW1hw4pWudCk_m8TVJ1ZxNyHwQYwIdC-2ymhFbdN3KhtEOvTYPA_OeLlNZbTwvEmmd7P5vZerlKt8RVVamE9TuSy-wUNE5iYwQKj7BH8pb_G5q1sYBkqSKNHdT78L1VPccQzbdjsz-Krrl3SsDzGgMJHobJz_RPa0GYTPuHrIRtLBAj"/>
+                        </div>
+                        <h3 class="font-headline-md text-xl text-white">Julian Mercer</h3>
+                        <p class="text-on-surface-variant text-sm mb-4">Head of Advisory, NY</p>
+                    </div>
+                    <div class="agent-card text-center group reveal-up">
+                        <div class="relative overflow-hidden mb-6 aspect-[4/5] rounded-xl border border-white/5 shadow-2xl">
+                            <img class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" alt="Sofia Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_XPc3ErM0DQAAIvA83mRBqKCzvYIs1hGY6uNHiWcPRVqZjv5Lb2hTdy4fn9e9OJNIjmNSFIaOJct7zy23poMVyLJ-3ekDMhLZ7aXiQKqe6aVDWIeToO0MP2Yf5fl_nsvBNhEarVVD1RIaKgNY2ipDFGPQGXG7cEFsB5MktSFIAhojKtu8lZIYzKrcUpQFPnTefXSZ4OcEvlpA4UC7jJHRg-iVV-QYdx38H0auRxIJxmTJFLnjfNV0bmPCBLemP8zm5yic1KcAbwa"/>
+                        </div>
+                        <h3 class="font-headline-md text-xl text-white">Sofia Chen</h3>
+                        <p class="text-on-surface-variant text-sm mb-4">Private Office, Dubai</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-stack-lg relative overflow-hidden section-reveal">
+                <div class="absolute inset-0 bg-gradient-to-r from-secondary-container via-secondary to-secondary-container pulse-glow opacity-50"></div>
+                <div class="relative z-10 px-margin-desktop max-w-container-max mx-auto text-center reveal-up">
+                    <h2 class="font-headline-lg text-headline-lg mb-6 text-on-secondary">Ready to Secure Your Legacy?</h2>
+                    <p class="font-body-lg mb-stack-md max-w-2xl mx-auto opacity-90 text-on-secondary">Join our private network of high-net-worth investors.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="bg-surface text-secondary px-10 py-4 font-bold tracking-widest hover:bg-surface-bright transition-all rounded-lg ripple-btn">BECOME A CLIENT</button>
+                        <button class="border-2 border-surface text-surface px-10 py-4 font-bold tracking-widest hover:bg-surface/10 transition-all rounded-lg ripple-btn">REQUEST CATALOGUE</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-surface-container-lowest border-t border-white/10 footer-reveal">
+                <div class="flex flex-col gap-stack-md w-full px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-stack-md">
+                        <div class="max-w-sm">
+                            <div class="flex items-center gap-4 mb-6">
+                                <span class="material-symbols-outlined text-secondary text-3xl">castle</span>
+                                <span class="font-headline-md text-secondary tracking-widest">AURELIAN</span>
+                            </div>
+                            <p class="text-on-surface-variant text-sm mb-6">A global authority on luxury real estate.</p>
+                        </div>
+                    </div>
+                    <div class="pt-stack-md border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs tracking-widest">
+                        <span class="text-on-surface-variant">© 2024 AURELIAN ESTATES.</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
